@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Study Guide</title>
+    <meta
+      name="description"
+      content="Interactive GitHub and GH-600 study guide with quiz questions, explanations, and flashcard review."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="./">GitHub Study Guide</a>
+        <a class="nav-link" href="./reference.md">Reference</a>
+      </nav>
+
+      <section class="layout">
+        <aside class="panel controls">
+          <div>
+            <p class="kicker">GitHub + GH-600</p>
+            <h1>Study Drill</h1>
+            <p class="muted">
+              Practice the GitHub words, workflows, Actions, security, and agentic AI terms that tend to blur together.
+            </p>
+          </div>
+
+          <div class="mode-row" aria-label="Study mode">
+            <button id="quizMode" class="seg active" type="button">Quiz</button>
+            <button id="reviewMode" class="seg" type="button">Review</button>
+          </div>
+
+          <label for="domain">Domain</label>
+          <select id="domain"></select>
+
+          <label>Quiz size</label>
+          <div class="size-row">
+            <button class="size active" type="button" data-size="10">10</button>
+            <button class="size" type="button" data-size="20">20</button>
+            <button class="size" type="button" data-size="40">40</button>
+          </div>
+
+          <label class="check-row">
+            <input id="missedOnly" type="checkbox" />
+            <span>Missed terms only</span>
+          </label>
+
+          <button id="newQuiz" class="primary" type="button">New Quiz</button>
+
+          <div class="stats">
+            <div><strong id="correctCount">0</strong><span>Correct</span></div>
+            <div><strong id="missedCount">0</strong><span>Missed</span></div>
+            <div><strong id="bankCount">40</strong><span>Bank</span></div>
+          </div>
+        </aside>
+
+        <section class="panel stage">
+          <div class="question-top">
+            <span id="domainLabel">GitHub Basics</span>
+            <span id="counter">1 / 10</span>
+          </div>
+          <div class="progress"><div id="progressFill"></div></div>
+
+          <section id="quizView">
+            <p id="term" class="term"></p>
+            <h2 id="question" class="question"></h2>
+            <div id="answers" class="answers"></div>
+            <div id="explanation" class="explanation" hidden></div>
+            <div class="actions">
+              <button id="showAnswer" class="secondary" type="button">Show Answer</button>
+              <button id="nextQuestion" class="primary" type="button" disabled>Next</button>
+            </div>
+          </section>
+
+          <section id="finishView" class="finish" hidden>
+            <p class="kicker">Score</p>
+            <h2 id="score"></h2>
+            <p id="scoreNote" class="muted"></p>
+            <div class="actions left">
+              <button id="retryMixed" class="primary" type="button">Retry Mixed</button>
+              <button id="drillMisses" class="secondary" type="button">Drill Misses</button>
+            </div>
+          </section>
+
+          <section id="reviewView" hidden>
+            <button id="flashcard" class="flashcard" type="button">
+              <span id="reviewTerm" class="term"></span>
+              <strong id="reviewText"></strong>
+            </button>
+            <div class="actions">
+              <button id="prevCard" class="secondary" type="button">Previous</button>
+              <button id="nextCard" class="primary" type="button">Next Card</button>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
